@@ -161,7 +161,7 @@ func evalCheckRule(addr addrs.CheckRule, rule *configs.CheckRule, ctx EvalContex
 	}
 
 	// We don't care about the returned value here, only the diagnostics
-	_, deprecationDiags := ctx.Deprecations().Validate(resultVal, ctx.Path().Module(), rule.Condition.Range().Ptr())
+	_, deprecationDiags := ctx.Deprecations().Validate(resultVal, addr.ModuleInstance().Module(), rule.Condition.Range().Ptr())
 	diags = diags.Append(deprecationDiags)
 
 	var err error
